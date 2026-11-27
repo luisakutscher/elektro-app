@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { Users, Zap } from "lucide-react";
+import { ClipboardList, Users, Wrench, Zap } from "lucide-react";
 
 const nav = [
+  { href: "/auftraege", label: "Aufträge", icon: ClipboardList },
   { href: "/kunden", label: "Kunden", icon: Users },
+  { href: "/mitarbeiter", label: "Mitarbeiter", icon: Wrench },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {

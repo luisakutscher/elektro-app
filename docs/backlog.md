@@ -9,7 +9,7 @@ Regeln: insgesamt 8–15 Features, Phase 1 höchstens 5. Jedes Feature nennt die
 | ID | Name | Phase | Status | BR/Entitäten |
 |----|------|-------|--------|--------------|
 | F-001 | Kunde und Einsatzort erfassen und pflegen | 1 | fertig | Entitäten: Kunde, Einsatzort |
-| F-002 | Auftrag anlegen und Mitarbeiter einteilen | 1 | offen | BR1, BR4; Entitäten: Auftrag, Mitarbeiter, Kunde, Einsatzort |
+| F-002 | Auftrag anlegen und Mitarbeiter einteilen | 1 | fertig | BR1, BR4; Entitäten: Auftrag, Mitarbeiter, Kunde, Einsatzort |
 | F-003 | Leistungen erfassen und Kundenpreis berechnen | 1 | offen | BR3; Entitäten: Leistung, Material, Auftrag, Mitarbeiter |
 | F-004 | Materialbestand pflegen und Werkzeug ausgeben | 1 | offen | Entitäten: Material, Werkzeug, Mitarbeiter |
 | F-005 | Rechnung erstellen und Zahlungseingang verfolgen | 1 | offen | BR2, BR5; Entitäten: Rechnung, Auftrag |
@@ -27,9 +27,10 @@ Regeln: insgesamt 8–15 Features, Phase 1 höchstens 5. Jedes Feature nennt die
 ## Hinweise
 
 - Aus den Prioritäten der `SPEC.md` abgeleitet: v1 = Mitarbeiter, Zeiten und Orte sowie Material, Werkzeuge & Rechnungen; v2 = Tracking Wartungsverträge (Kunden, Einnahmen, Termine).
-- `W1` (Busse/Fuhrpark) ist in F-009 berücksichtigt; `W2` (Vertrag vs. Angebot) betrifft `BR1` und wird in F-002 geklärt.
+- `W1` (Busse/Fuhrpark) ist in F-009 berücksichtigt; `W2` (Vertrag vs. Angebot) betrifft `BR1` und wurde in F-002 zugunsten des schriftlichen Vertrags entschieden (siehe `docs/decisions.md`).
 - Status-Werte: offen, in Arbeit, fertig.
 
 ## Erledigt
 
 - **F-001** (2026-11-27): Kunden anlegen/bearbeiten/löschen, Einsatzorte je Kunde verwalten. Prisma-Modelle `Kunde`/`Einsatzort`, Zod-Validierung, Service-Logik, Oberfläche (Liste, Detail, Formulare), 22 Tests (Vitest: Regellogik und Server Actions). Siehe `docs/decisions.md`.
+- **F-002** (2026-11-27): Aufträge anlegen/bearbeiten/löschen, Status `ausstehend`/`beendet`, Mitarbeiter einteilen und entfernen, Mitarbeiterstamm pflegen. Prisma-Modelle `Mitarbeiter`, `Auftrag`, `AuftragMitarbeiter`. BR4 (Lehrling nie alleine) und BR1 (Vertrag über 1.500 €) als Service-Regeln, Oberfläche (Auftrags- und Mitarbeiterliste, Detailseiten, Formulare), 20 Tests (BR-Regeln und Server Actions). Siehe `docs/decisions.md`.

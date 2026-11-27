@@ -34,11 +34,19 @@ app/                     Seiten und Layouts (Next.js App Router)
   not-found.tsx          Freundliche 404-Seite
   kunden/                Kundenliste, Detail, Formulare
     actions.ts           Server Actions (anlegen, ändern, löschen)
-components/              UI-Bausteine (AppShell, Karten, Formularfelder, Formulare)
+  auftraege/             Auftragsliste, Detail, Formulare
+    actions.ts           Server Actions (anlegen, ändern, löschen, einteilen, Status)
+  mitarbeiter/           Mitarbeiterliste, Formulare
+    actions.ts           Server Actions (anlegen, ändern, löschen)
+components/              UI-Bausteine (AppShell, Karten, Formularfelder, Formulare, Badges)
 lib/
   prisma.ts              Zentraler Prisma-Client (mit SQLite-Adapter)
+  service-types.ts       Geteilte Typen (ActionResult, FieldErrors) und Helfer
   kunden-schema.ts       Zod-Schemas für Kunde und Einsatzort
   kunden-service.ts      Regellogik (Validierung + Datenbank), Prisma injizierbar
+  auftrag-schema.ts      Zod-Schemas für Auftrag und Mitarbeiter, Euro/Cent-Helfer
+  auftrag-service.ts     Regellogik Aufträge (BR1, BR4), Prisma injizierbar
+  mitarbeiter-service.ts Regellogik Mitarbeiter, Prisma injizierbar
 prisma/
   schema.prisma          Datenmodell
   migrations/            Versionierte Migrationen
@@ -51,8 +59,11 @@ docs/                    Backlog, Architektur, Entscheidungen
 
 - `Kunde`: `id`, `kundennummer` (automatisch fortlaufend, eindeutig), `name` (Pflicht), Adresse, Kontakt, `notiz`, Zeitstempel. Ein Kunde hat mehrere `Einsatzorte`.
 - `Einsatzort`: `id`, `kundeId` (FK → Kunde, Löschen kaskadiert), `bezeichnung` (Pflicht), Adresse, `notiz`, Zeitstempel.
+- `Mitarbeiter`: `id`, `name` (Pflicht), `qualifikation` (Meister/Geselle/Lehrling), `stunden` (optional), `notiz`, Zeitstempel.
+- `Auftrag`: `id`, `auftragsnummer` (automatisch fortlaufend, eindeutig), `kundeId` (FK → Kunde, Löschen kaskadiert), optionaler `einsatzortId` (FK → Einsatzort, Löschen setzt `NULL`), `datum`, `status` (`ausstehend`/`beendet`), `auftragswert` (ganze Cent), optionales `vertragUnterschriebenAm`, `beschreibung`, `notiz`, Zeitstempel.
+- `AuftragMitarbeiter`: n:m-Verknüpfung Auftrag ↔ Mitarbeiter (zusammengesetzter Primärschlüssel), Löschen kaskadiert.
 
-Der Bezug `Einsatzort → Auftrag` aus der `SPEC.md` folgt in F-002. Status-/Qualifikationswerte werden als Text gespeichert, weil SQLite keine Prisma-`enum`s unterstützt.
+`Leistung`/`Rechnung` folgen in F-003/F-005. Status- und Qualifikationswerte werden als Text gespeichert, weil SQLite keine Prisma-`enum`s unterstützt.
 
 ## Konfigurationsdateien
 
@@ -76,4 +87,4 @@ Der Bezug `Einsatzort → Auftrag` aus der `SPEC.md` folgt in F-002. Status-/Qua
 
 ## Bewusst noch offen
 
-- **Weitere Features:** F-002 bis F-010 aus `docs/backlog.md` bauen auf diesem Fundament auf.
+- **Weitere Features:** F-003 bis F-010 aus `docs/backlog.md` bauen auf diesem Fundament auf.

@@ -22,6 +22,7 @@ model Kunde {
   geaendertAm  DateTime @updatedAt
 
   einsatzorte Einsatzort[]
+  auftraege   Auftrag[]
 }
 
 /// Einsatzort (Adresse), an dem fuer einen Kunden gearbeitet wird.
@@ -36,7 +37,57 @@ model Einsatzort {
   erstelltAm  DateTime @default(now())
   geaendertAm DateTime @updatedAt
 
-  kunde Kunde @relation(fields: [kundeId], references: [id], onDelete: Cascade)
+  kunde    Kunde     @relation(fields: [kundeId], references: [id], onDelete: Cascade)
+  auftraege Auftrag[]
 
   @@index([kundeId])
+}
+
+/// Mitarbeiter des Elektrobetriebs. Qualifikation steuert die Einteilung auf Auftraege.
+model Mitarbeiter {
+  id            String   @id @default(cuid())
+  name          String
+  qualifikation String
+  stunden       Int?
+  notiz         String?
+  erstelltAm    DateTime @default(now())
+  geaendertAm   DateTime @updatedAt
+
+  auftraege AuftragMitarbeiter[]
+}
+
+/// Auftrag fuer einen Kunden an einem Einsatzort.
+model Auftrag {
+  id                      String    @id @default(cuid())
+  auftragsnummer          Int       @unique
+  kundeId                 String
+  einsatzortId            String?
+  datum                   DateTime  @default(now())
+  status                  String    @default("ausstehend")
+  auftragswert            Int       @default(0)
+  vertragUnterschriebenAm DateTime?
+  beschreibung            String?
+  notiz                   String?
+  erstelltAm              DateTime  @default(now())
+  geaendertAm             DateTime  @updatedAt
+
+  kunde       Kunde                @relation(fields: [kundeId], references: [id], onDelete: Cascade)
+  einsatzort  Einsatzort?          @relation(fields: [einsatzortId], references: [id], onDelete: SetNull)
+  mitarbeiter AuftragMitarbeiter[]
+
+  @@index([kundeId])
+  @@index([einsatzortId])
+}
+
+/// n:m-Verknuepfung zwischen Auftrag und Mitarbeiter.
+model AuftragMitarbeiter {
+  auftragId     String
+  mitarbeiterId String
+  erstelltAm    DateTime @default(now())
+
+  auftrag     Auftrag     @relation(fields: [auftragId], references: [id], onDelete: Cascade)
+  mitarbeiter Mitarbeiter @relation(fields: [mitarbeiterId], references: [id], onDelete: Cascade)
+
+  @@id([auftragId, mitarbeiterId])
+  @@index([mitarbeiterId])
 }

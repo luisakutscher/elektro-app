@@ -93,3 +93,44 @@ export function TextArea({
     />
   );
 }
+
+export function Select({
+  name,
+  defaultValue,
+  options,
+  required,
+  invalid,
+  placeholder,
+  onChange,
+  disabled,
+}: {
+  name: string;
+  defaultValue?: string | null;
+  options: { value: string; label: string }[];
+  required?: boolean;
+  invalid?: boolean;
+  placeholder?: string;
+  onChange?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <select
+      name={name}
+      required={required}
+      defaultValue={defaultValue ?? ""}
+      aria-invalid={invalid || undefined}
+      onChange={onChange}
+      disabled={disabled}
+      className={inputClass}
+    >
+      {placeholder ? (
+        <option value="">{placeholder}</option>
+      ) : null}
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>
+          {option.label}
+        </option>
+      ))}
+    </select>
+  );
+}

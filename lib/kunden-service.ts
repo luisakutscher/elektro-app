@@ -6,27 +6,11 @@ import {
   type EinsatzortInput,
   type KundeInput,
 } from "@/lib/kunden-schema";
-
-export type FieldErrors = Record<string, string[]>;
-
-export type ActionResult<T> =
-  | { ok: true; data: T }
-  | { ok: false; fieldErrors: FieldErrors; formError?: string };
+import { invalid, toFieldErrors, type ActionResult } from "@/lib/service-types";
 
 type Db = PrismaClient;
 
-function invalid<T>(fieldErrors: FieldErrors, formError?: string): ActionResult<T> {
-  return { ok: false, fieldErrors, formError };
-}
-
-function toFieldErrors(error: { issues: { path: PropertyKey[]; message: string }[] }): FieldErrors {
-  const fieldErrors: FieldErrors = {};
-  for (const issue of error.issues) {
-    const key = String(issue.path[0] ?? "form");
-    fieldErrors[key] = [...(fieldErrors[key] ?? []), issue.message];
-  }
-  return fieldErrors;
-}
+export type { ActionResult, FieldErrors } from "@/lib/service-types";
 
 export async function listKunden(db: Db = defaultPrisma, suche?: string) {
   const query = suche?.trim();
