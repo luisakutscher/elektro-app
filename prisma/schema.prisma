@@ -6,3 +6,37 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+/// Kunde des Elektrobetriebs. Ein Kunde kann mehrere Einsatzorte haben.
+model Kunde {
+  id           String   @id @default(cuid())
+  kundennummer Int      @unique
+  name         String
+  strasse      String?
+  plz          String?
+  ort          String?
+  telefon      String?
+  email        String?
+  notiz        String?
+  erstelltAm   DateTime @default(now())
+  geaendertAm  DateTime @updatedAt
+
+  einsatzorte Einsatzort[]
+}
+
+/// Einsatzort (Adresse), an dem fuer einen Kunden gearbeitet wird.
+model Einsatzort {
+  id          String   @id @default(cuid())
+  kundeId     String
+  bezeichnung String
+  strasse     String?
+  plz         String?
+  ort         String?
+  notiz       String?
+  erstelltAm  DateTime @default(now())
+  geaendertAm DateTime @updatedAt
+
+  kunde Kunde @relation(fields: [kundeId], references: [id], onDelete: Cascade)
+
+  @@index([kundeId])
+}

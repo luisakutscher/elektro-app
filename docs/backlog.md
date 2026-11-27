@@ -8,7 +8,7 @@ Regeln: insgesamt 8–15 Features, Phase 1 höchstens 5. Jedes Feature nennt die
 
 | ID | Name | Phase | Status | BR/Entitäten |
 |----|------|-------|--------|--------------|
-| F-001 | Kunde und Einsatzort erfassen und pflegen | 1 | offen | Entitäten: Kunde, Einsatzort |
+| F-001 | Kunde und Einsatzort erfassen und pflegen | 1 | fertig | Entitäten: Kunde, Einsatzort |
 | F-002 | Auftrag anlegen und Mitarbeiter einteilen | 1 | offen | BR1, BR4; Entitäten: Auftrag, Mitarbeiter, Kunde, Einsatzort |
 | F-003 | Leistungen erfassen und Kundenpreis berechnen | 1 | offen | BR3; Entitäten: Leistung, Material, Auftrag, Mitarbeiter |
 | F-004 | Materialbestand pflegen und Werkzeug ausgeben | 1 | offen | Entitäten: Material, Werkzeug, Mitarbeiter |
@@ -29,3 +29,7 @@ Regeln: insgesamt 8–15 Features, Phase 1 höchstens 5. Jedes Feature nennt die
 - Aus den Prioritäten der `SPEC.md` abgeleitet: v1 = Mitarbeiter, Zeiten und Orte sowie Material, Werkzeuge & Rechnungen; v2 = Tracking Wartungsverträge (Kunden, Einnahmen, Termine).
 - `W1` (Busse/Fuhrpark) ist in F-009 berücksichtigt; `W2` (Vertrag vs. Angebot) betrifft `BR1` und wird in F-002 geklärt.
 - Status-Werte: offen, in Arbeit, fertig.
+
+## Erledigt
+
+- **F-001** (2026-11-27): Kunden anlegen/bearbeiten/löschen, Einsatzorte je Kunde verwalten. Prisma-Modelle `Kunde`/`Einsatzort`, Zod-Validierung, Service-Logik, Oberfläche (Liste, Detail, Formulare), 22 Tests (Vitest: Regellogik und Server Actions). Siehe `docs/decisions.md`.

@@ -1,1 +1,56 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --color-paper: #fbf8f3;
+  --color-surface: #fffdf9;
+  --color-surface-sunken: #f3ede3;
+  --color-ink: #26211c;
+  --color-ink-soft: #574f45;
+  --color-muted: #7d7267;
+  --color-line: #e8dfd2;
+  --color-line-strong: #d8ccba;
+
+  --color-copper-50: #fbf1e9;
+  --color-copper-100: #f5ddca;
+  --color-copper-500: #b4531f;
+  --color-copper-600: #9a4417;
+  --color-copper-700: #7c3712;
+
+  --color-sage-50: #eef2ea;
+  --color-sage-600: #4f6b46;
+  --color-sage-700: #3d5436;
+
+  --color-clay-50: #fbeeee;
+  --color-clay-600: #a4372f;
+  --color-clay-700: #832b25;
+
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgba(38, 33, 28, 0.04), 0 8px 24px -12px rgba(38, 33, 28, 0.12);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper-500);
+    outline-offset: 2px;
+  }
+}
